@@ -21,10 +21,10 @@ CREATE TABLE IF NOT EXISTS full_passengers(
   body INT(11),
   homedest varchar(100)
  );
-# drop table full_passengers;
+drop table full_passengers;
 
-LOAD DATA
-INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/titanic_full_data.csv'
+LOAD DATA LOCAL
+INFILE '/Users/olliehu/iSpan-MySQL/database Normalization/titanic_full_data.csv'
 INTO TABLE full_passengers
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
@@ -33,4 +33,29 @@ IGNORE 1 ROWS
 (id, pclass, survived, pname, sex, @age, sibsp, parch, ticket, @fare, cabin, embarked, boat, @body, homedest)
 SET age = NULLIF(@age,''), fare = nullif(@fare, ''), body = nullif(@body, '');
 
-select * from full_passengers limit 1350;
+SELECT * FROM full_passengers;
+SELECT COUNT(*) FROM full_passengers;
+
+SELECT DATABASE();
+
+SHOW COLUMNS FROM full_passengers;
+
+LOAD DATA LOCAL INFILE '/Users/olliehu/iSpan-MySQL/database Normalization/titanic_full_data.csv'
+INTO TABLE full_passengers
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS
+(id, pclass, survived, pname, sex, @age, sibsp, parch, ticket, @fare, cabin, embarked, boat, @body, homedest)
+SET 
+age = NULLIF(@age,''),
+fare = NULLIF(@fare,''),
+body = NULLIF(@body,'');
+
+SHOW WARNINGS;
+SELECT @@local_infile;
+LOAD DATA LOCAL INFILE '/Users/olliehu/iSpan-MySQL/database Normalization/titanic_full_data.csv'
+INTO TABLE full_passengers
+FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
